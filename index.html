@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKY.Ooc Archive ☁️</title>
-  <!-- 도트 감성 폰트(둥근모꼴) & 깔끔한 본문 폰트(프리텐다드) 불러오기 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <title>BANI.Ooc Archive☁️</title>
   <style>
+    /* 눈누 Mona12 (모나12) 도트 폰트 불러오기 */
     @font-face {
-      font-family: 'DungGeunMo';
-      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+      font-family: 'Mona12';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/Mona12.woff2') format('woff2');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
 
     :root {
@@ -32,26 +31,26 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'Mona12', monospace;
     }
 
     body {
-      font-family: 'Pretendard', sans-serif;
       background-color: var(--bg-sky);
-      /* 몽글몽글한 도트 패턴 배경 */
       background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
       background-size: 20px 20px;
       color: var(--text-dark);
       min-height: 100vh;
       padding-bottom: 80px;
+      line-height: 1.5;
     }
 
-    .pixel-font {
-      font-family: 'DungGeunMo', monospace;
+    button, input, textarea {
+      font-family: 'Mona12', monospace;
     }
 
     /* 상단 네비게이션 */
     header {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
       border-bottom: 2px dashed var(--border-blue);
       position: sticky;
@@ -64,19 +63,17 @@
     }
 
     .logo {
-      font-family: 'DungGeunMo', monospace;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: var(--main-blue);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
-      letter-spacing: -0.5px;
     }
 
     .logo span {
       color: var(--text-muted);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
     .nav-tabs {
@@ -85,8 +82,7 @@
     }
 
     .nav-tab {
-      font-family: 'DungGeunMo', monospace;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
       cursor: pointer;
       position: relative;
@@ -108,27 +104,38 @@
       transform: translateX(-50%);
     }
 
-    .btn-write {
-      font-family: 'DungGeunMo', monospace;
+    .auth-buttons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-header {
       background: #ffffff;
       border: 2px solid var(--main-blue);
       color: var(--main-blue);
-      padding: 7px 16px;
+      padding: 7px 14px;
       border-radius: 12px;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       box-shadow: 0 3px 0 var(--border-blue);
       transition: all 0.15s;
     }
 
-    .btn-write:hover {
+    .btn-header:hover {
       background: var(--soft-blue);
       transform: translateY(-1px);
     }
 
-    .btn-write:active {
+    .btn-header:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 var(--border-blue);
+    }
+
+    .btn-logout {
+      border-color: var(--border-blue);
+      color: var(--text-muted);
+      padding: 7px 10px;
     }
 
     /* 메인 컨테이너 */
@@ -151,7 +158,7 @@
       border-radius: 999px;
       border: 2px solid var(--border-blue);
       background: #ffffff;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--text-dark);
       outline: none;
       box-shadow: 0 4px 12px rgba(108, 184, 255, 0.1);
@@ -168,7 +175,7 @@
       top: 50%;
       transform: translateY(-50%);
       color: var(--main-blue);
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
 
     /* 태그 필터 바 */
@@ -181,13 +188,12 @@
     }
 
     .tag-pill {
-      font-family: 'DungGeunMo', monospace;
       padding: 7px 14px;
       border-radius: 999px;
       background: #ffffff;
       border: 1.5px solid var(--border-blue);
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -214,8 +220,7 @@
     }
 
     .list-count {
-      font-family: 'DungGeunMo', monospace;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--text-dark);
     }
 
@@ -252,11 +257,10 @@
     }
 
     .card-badge {
-      font-family: 'DungGeunMo', monospace;
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       background: var(--soft-blue);
       color: var(--main-blue);
       margin-bottom: 10px;
@@ -264,10 +268,9 @@
     }
 
     .card-title {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 0.95rem;
       color: var(--text-dark);
-      line-height: 1.4;
+      line-height: 1.5;
       margin-bottom: 14px;
     }
 
@@ -279,7 +282,7 @@
     }
 
     .card-subtag {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -292,7 +295,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
       transition: transform 0.15s, color 0.15s;
     }
@@ -311,13 +314,12 @@
       position: fixed;
       right: 28px;
       bottom: 28px;
-      font-family: 'DungGeunMo', monospace;
       background: var(--main-blue);
       color: #ffffff;
       border: 2px solid #ffffff;
-      padding: 14px 22px;
+      padding: 13px 20px;
       border-radius: 999px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(108, 184, 255, 0.45);
       display: flex;
@@ -376,16 +378,15 @@
       border: 1.5px solid var(--border-blue);
       background: var(--bg-sky);
       color: var(--main-blue);
-      font-family: 'DungGeunMo', monospace;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.9rem;
     }
 
     .modal-title {
-      font-size: 1.3rem;
-      font-weight: 700;
+      font-size: 1.15rem;
       margin: 10px 0 18px;
       color: var(--text-dark);
+      line-height: 1.5;
     }
 
     .modal-content-box {
@@ -393,8 +394,8 @@
       border: 1.5px dashed var(--border-blue);
       border-radius: 16px;
       padding: 18px;
-      font-size: 0.95rem;
-      line-height: 1.65;
+      font-size: 0.9rem;
+      line-height: 1.8;
       color: var(--text-dark);
       white-space: pre-wrap;
       max-height: 280px;
@@ -414,7 +415,7 @@
       border-radius: 14px;
       border: 2px solid var(--border-blue);
       background: #ffffff;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       cursor: pointer;
       color: var(--text-muted);
       flex-shrink: 0;
@@ -433,8 +434,7 @@
       border: none;
       background: var(--main-blue);
       color: #ffffff;
-      font-family: 'DungGeunMo', monospace;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       cursor: pointer;
       box-shadow: 0 4px 0 #4ea5f7;
       transition: all 0.15s;
@@ -450,8 +450,7 @@
       margin-top: 18px;
       padding-top: 14px;
       border-top: 1px solid var(--soft-blue);
-      font-family: 'DungGeunMo', monospace;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
@@ -463,27 +462,30 @@
       color: var(--main-blue);
     }
 
-    /* 글쓰기(코드 생성) 모달 폼 */
+    /* 폼 공통 */
     .form-group {
       margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
-      font-family: 'DungGeunMo', monospace;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--main-blue);
       margin-bottom: 6px;
     }
 
     .form-input, .form-textarea {
       width: 100%;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1.5px solid var(--border-blue);
-      font-family: 'Pretendard', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
+      line-height: 1.6;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--main-blue);
     }
 
     .form-textarea {
@@ -496,9 +498,8 @@
       color: #a8d8ff;
       padding: 12px;
       border-radius: 12px;
-      font-family: monospace;
       font-size: 0.8rem;
-      margin-top: 12px;
+      margin-top: 10px;
       white-space: pre-wrap;
       word-break: break-all;
       max-height: 120px;
@@ -511,12 +512,11 @@
       bottom: 90px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(59, 72, 86, 0.9);
+      background: rgba(59, 72, 86, 0.92);
       color: #ffffff;
-      font-family: 'DungGeunMo', monospace;
       padding: 10px 22px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s;
@@ -531,7 +531,7 @@
     @media (max-width: 600px) {
       header { padding: 14px 16px; }
       .nav-tabs { gap: 14px; }
-      .logo { font-size: 1.1rem; }
+      .logo { font-size: 1.05rem; }
     }
   </style>
 </head>
@@ -547,7 +547,9 @@
       <div class="nav-tab" data-tab="BOOKMARK" onclick="switchTab('BOOKMARK')">BOOKMARK</div>
       <div class="nav-tab" data-tab="RANDOM" onclick="openRandomModal()">RANDOM</div>
     </nav>
-    <button class="btn-write" onclick="openWriteModal()">✎ WRITE</button>
+    <div class="auth-buttons" id="authArea">
+      <button class="btn-header" onclick="openLoginModal()">LOGIN</button>
+    </div>
   </header>
 
   <!-- 메인 영역 -->
@@ -593,6 +595,20 @@
     </div>
   </div>
 
+  <!-- 관리자 로그인 모달 -->
+  <div class="modal-overlay" id="loginModal" onclick="closeModalOnBg(event, 'loginModal')">
+    <div class="modal-box" style="max-width: 380px;">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="card-badge">🔒 ADMIN</div>
+      <h2 class="modal-title">관리자 로그인</h2>
+      <div class="form-group">
+        <label>비밀번호를 입력하세요</label>
+        <input type="password" id="loginPwInput" class="form-input" placeholder="••••" onkeydown="if(event.key==='Enter') checkLogin()" />
+      </div>
+      <button class="btn-copy-main" style="width: 100%; margin-top: 6px;" onclick="checkLogin()">확인</button>
+    </div>
+  </div>
+
   <!-- 글쓰기(코드 생성) 모달 -->
   <div class="modal-overlay" id="writeModal" onclick="closeModalOnBg(event, 'writeModal')">
     <div class="modal-box">
@@ -620,11 +636,11 @@
       <button class="btn-copy-main" style="width: 100%;" onclick="addNewPrompt()">미리보기 추가 & 코드 생성하기</button>
 
       <div id="generatedCodeWrap" style="display:none; margin-top: 14px;">
-        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">
-          👇 아래 코드를 복사해서 <b>index.html</b>의 <code>PROMPT_DATA</code> 맨 위에 붙여넣으면 영구 저장됩니다!
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">
+          👇 아래 코드를 복사해서 <b>index.html</b>의 <b>PROMPT_DATA</b> 맨 위에 붙여넣으면 영구 저장됩니다!
         </div>
         <div class="code-output" id="generatedCode"></div>
-        <button class="btn-write" style="width: 100%; margin-top: 8px;" onclick="copyGeneratedCode()">생성된 코드 복사하기</button>
+        <button class="btn-header" style="width: 100%; margin-top: 8px;" onclick="copyGeneratedCode()">생성된 코드 복사하기</button>
       </div>
     </div>
   </div>
@@ -633,6 +649,11 @@
   <div class="toast" id="toast">클립보드에 복사되었습니다! ☁️</div>
 
   <script>
+    // ==========================================
+    // 🔐 [관리자 비밀번호 설정] 원하는 비밀번호로 바꾸세요!
+    // ==========================================
+    const ADMIN_PW = "1771";
+
     // ==========================================
     // 📌 [데이터 영역] 여기에 프롬프트를 추가/수정하세요!
     // ==========================================
@@ -682,12 +703,56 @@
     let currentFilteredList = [];
     let currentModalIndex = 0;
     let bookmarks = JSON.parse(localStorage.getItem("sky_ooc_bookmarks") || "[]");
+    let isLoggedIn = sessionStorage.getItem("sky_ooc_admin") === "true";
 
     // 초기 실행
     window.onload = () => {
+      updateAuthUI();
       renderTags();
       renderCards();
     };
+
+    // 로그인 상태에 따른 상단 버튼 변경
+    function updateAuthUI() {
+      const authArea = document.getElementById("authArea");
+      if (isLoggedIn) {
+        authArea.innerHTML = `
+          <button class="btn-header" onclick="openWriteModal()">✎ WRITE</button>
+          <button class="btn-header btn-logout" onclick="logout()">LOGOUT</button>
+        `;
+      } else {
+        authArea.innerHTML = `
+          <button class="btn-header" onclick="openLoginModal()">LOGIN</button>
+        `;
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById("loginPwInput").value = "";
+      document.getElementById("loginModal").classList.add("open");
+      setTimeout(() => document.getElementById("loginPwInput").focus(), 100);
+    }
+
+    function checkLogin() {
+      const pw = document.getElementById("loginPwInput").value;
+      if (pw === ADMIN_PW) {
+        isLoggedIn = true;
+        sessionStorage.setItem("sky_ooc_admin", "true");
+        updateAuthUI();
+        closeModal("loginModal");
+        showToast("관리자 모드로 로그인되었습니다! ✨");
+      } else {
+        showToast("비밀번호가 일치하지 않아요!");
+        document.getElementById("loginPwInput").value = "";
+      }
+    }
+
+    function logout() {
+      isLoggedIn = false;
+      sessionStorage.removeItem("sky_ooc_admin");
+      updateAuthUI();
+      showToast("로그아웃 되었습니다 ☁️");
+    }
 
     // 태그 목록 렌더링
     function renderTags() {
@@ -748,7 +813,7 @@
       document.getElementById("listCount").innerHTML = `${currentTab} OOC <span>${currentFilteredList.length}</span>`;
 
       if (currentFilteredList.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 60px 0; color: var(--text-muted); font-family: 'DungGeunMo', monospace;">해당하는 프롬프트가 없어요 ☁️</div>`;
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 60px 0; color: var(--text-muted);">해당하는 프롬프트가 없어요 ☁️</div>`;
         return;
       }
 
@@ -845,6 +910,7 @@
 
     // 글쓰기 모달
     function openWriteModal() {
+      if (!isLoggedIn) return;
       document.getElementById("writeTag").value = "";
       document.getElementById("writeTitle").value = "";
       document.getElementById("writeSubtag").value = "";
