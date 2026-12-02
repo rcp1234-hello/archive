@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKY.Ooc Archive ☁️</title>
+  <!-- 도트 감성 폰트(둥근모꼴) & 깔끔한 본문 폰트(프리텐다드) 불러오기 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    @font-face {
+      font-family: 'DungGeunMo';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --bg-sky: #f0f8ff;
+      --dot-color: #d4ebff;
+      --main-blue: #6cb8ff;
+      --main-blue-hover: #4ea5f7;
+      --soft-blue: #e1f1ff;
+      --pastel-pink: #ff9ec7;
+      --card-bg: #ffffff;
+      --text-dark: #3b4856;
+      --text-muted: #8496a8;
+      --border-blue: #cce6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: var(--bg-sky);
+      /* 몽글몽글한 도트 패턴 배경 */
+      background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
+      background-size: 20px 20px;
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    .pixel-font {
+      font-family: 'DungGeunMo', monospace;
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px dashed var(--border-blue);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'DungGeunMo', monospace;
+      font-size: 1.35rem;
+      color: var(--main-blue);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-tab {
+      font-family: 'DungGeunMo', monospace;
+      font-size: 1rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+
+    .nav-tab.active, .nav-tab:hover {
+      color: var(--main-blue);
+    }
+
+    .nav-tab.active::after {
+      content: '♥';
+      font-size: 0.7rem;
+      color: var(--pastel-pink);
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .btn-write {
+      font-family: 'DungGeunMo', monospace;
+      background: #ffffff;
+      border: 2px solid var(--main-blue);
+      color: var(--main-blue);
+      padding: 7px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 0 var(--border-blue);
+      transition: all 0.15s;
+    }
+
+    .btn-write:hover {
+      background: var(--soft-blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-write:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border-blue);
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    /* 검색바 */
+    .search-wrap {
+      max-width: 480px;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 20px 13px 44px;
+      border-radius: 999px;
+      border: 2px solid var(--border-blue);
+      background: #ffffff;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      box-shadow: 0 4px 12px rgba(108, 184, 255, 0.1);
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--main-blue);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--main-blue);
+      font-size: 1rem;
+    }
+
+    /* 태그 필터 바 */
+    .tag-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .tag-pill {
+      font-family: 'DungGeunMo', monospace;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-blue);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tag-pill:hover {
+      border-color: var(--main-blue);
+      color: var(--main-blue);
+    }
+
+    .tag-pill.active {
+      background: var(--main-blue);
+      border-color: var(--main-blue);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(108, 184, 255, 0.35);
+    }
+
+    /* 리스트 상단 정보 */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .list-count {
+      font-family: 'DungGeunMo', monospace;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .list-count span {
+      color: var(--main-blue);
+    }
+
+    /* 카드 그리드 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-blue);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 145px;
+      box-shadow: 0 4px 0 var(--soft-blue);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--main-blue);
+      box-shadow: 0 8px 16px rgba(108, 184, 255, 0.18);
+    }
+
+    .card-badge {
+      font-family: 'DungGeunMo', monospace;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      background: var(--soft-blue);
+      color: var(--main-blue);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .card-subtag {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text-muted);
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.15);
+      color: var(--main-blue);
+    }
+
+    .icon-btn.bookmarked {
+      color: var(--pastel-pink);
+    }
+
+    /* 우측 하단 플로팅 RANDOM 버튼 */
+    .floating-random {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      font-family: 'DungGeunMo', monospace;
+      background: var(--main-blue);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(108, 184, 255, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      z-index: 90;
+    }
+
+    .floating-random:hover {
+      background: var(--main-blue-hover);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* 모달 공통 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 72, 86, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 3px solid var(--border-blue);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 560px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(78, 165, 247, 0.25);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-blue);
+      background: var(--bg-sky);
+      color: var(--main-blue);
+      font-family: 'DungGeunMo', monospace;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 10px 0 18px;
+      color: var(--text-dark);
+    }
+
+    .modal-content-box {
+      background: var(--bg-sky);
+      border: 1.5px dashed var(--border-blue);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-dark);
+      white-space: pre-wrap;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+
+    .modal-action-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-bookmark-modal {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid var(--border-blue);
+      background: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .btn-bookmark-modal.bookmarked {
+      color: var(--pastel-pink);
+      border-color: var(--pastel-pink);
+      background: #fff5f9;
+    }
+
+    .btn-copy-main {
+      flex: 1;
+      height: 48px;
+      border-radius: 14px;
+      border: none;
+      background: var(--main-blue);
+      color: #ffffff;
+      font-family: 'DungGeunMo', monospace;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #4ea5f7;
+      transition: all 0.15s;
+    }
+
+    .btn-copy-main:hover {
+      background: var(--main-blue-hover);
+    }
+
+    .modal-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--soft-blue);
+      font-family: 'DungGeunMo', monospace;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .modal-nav span {
+      cursor: pointer;
+    }
+
+    .modal-nav span:hover {
+      color: var(--main-blue);
+    }
+
+    /* 글쓰기(코드 생성) 모달 폼 */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'DungGeunMo', monospace;
+      font-size: 0.9rem;
+      color: var(--main-blue);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-blue);
+      font-family: 'Pretendard', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .code-output {
+      background: #2b3440;
+      color: #a8d8ff;
+      padding: 12px;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      margin-top: 12px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(59, 72, 86, 0.9);
+      color: #ffffff;
+      font-family: 'DungGeunMo', monospace;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 14px 16px; }
+      .nav-tabs { gap: 14px; }
+      .logo { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <header>
+    <div class="logo" onclick="resetFilter()">
+      ☁️ SKY<span>.Ooc Archive</span>
+    </div>
+    <nav class="nav-tabs">
+      <div class="nav-tab active" data-tab="ALL" onclick="switchTab('ALL')">ALL</div>
+      <div class="nav-tab" data-tab="BOOKMARK" onclick="switchTab('BOOKMARK')">BOOKMARK</div>
+      <div class="nav-tab" data-tab="RANDOM" onclick="openRandomModal()">RANDOM</div>
+    </nav>
+    <button class="btn-write" onclick="openWriteModal()">✎ WRITE</button>
+  </header>
+
+  <!-- 메인 영역 -->
+  <main class="container">
+    <!-- 검색바 -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="제목, 내용, 태그로 검색..." oninput="renderCards()" />
+    </div>
+
+    <!-- 태그 필터 -->
+    <div class="tag-bar" id="tagBar"></div>
+
+    <!-- 카운트 표시 -->
+    <div class="list-header">
+      <div class="list-count" id="listCount">ALL OOC <span>0</span></div>
+    </div>
+
+    <!-- 카드 목록 -->
+    <div class="card-grid" id="cardGrid"></div>
+  </main>
+
+  <!-- 플로팅 랜덤 버튼 -->
+  <button class="floating-random" onclick="openRandomModal()">
+    🎲 RANDOM
+  </button>
+
+  <!-- 상세 보기 & 복사 모달 -->
+  <div class="modal-overlay" id="detailModal" onclick="closeModalOnBg(event, 'detailModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('detailModal')">✕</button>
+      <div class="card-badge" id="modalBadge">#태그</div>
+      <h2 class="modal-title" id="modalTitle">제목</h2>
+      <div class="modal-content-box" id="modalContent">내용</div>
+      <div class="modal-action-row">
+        <button class="btn-bookmark-modal" id="modalBookmarkBtn" onclick="toggleCurrentBookmark()">♥</button>
+        <button class="btn-copy-main" onclick="copyCurrentPrompt()">📋 복사하기</button>
+      </div>
+      <div class="modal-nav">
+        <span onclick="navigateModal(-1)">← 이전</span>
+        <span onclick="navigateModal(1)">다음 →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 글쓰기(코드 생성) 모달 -->
+  <div class="modal-overlay" id="writeModal" onclick="closeModalOnBg(event, 'writeModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('writeModal')">✕</button>
+      <div class="card-badge">✨ 새 프롬프트 작성기</div>
+      <h2 class="modal-title">아카이브 항목 추가</h2>
+      
+      <div class="form-group">
+        <label>메인 태그 (예: #일상, #새드, #AU, #HTML)</label>
+        <input type="text" id="writeTag" class="form-input" placeholder="#일상" />
+      </div>
+      <div class="form-group">
+        <label>제목</label>
+        <input type="text" id="writeTitle" class="form-input" placeholder="프롬프트 제목을 입력하세요" />
+      </div>
+      <div class="form-group">
+        <label>서브 태그 (선택, 예: #선택지)</label>
+        <input type="text" id="writeSubtag" class="form-input" placeholder="#선택지" />
+      </div>
+      <div class="form-group">
+        <label>OOC 프롬프트 본문</label>
+        <textarea id="writeContent" class="form-textarea" placeholder="[OOC: 내용을 입력하세요...]"></textarea>
+      </div>
+
+      <button class="btn-copy-main" style="width: 100%;" onclick="addNewPrompt()">미리보기 추가 & 코드 생성하기</button>
+
+      <div id="generatedCodeWrap" style="display:none; margin-top: 14px;">
+        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">
+          👇 아래 코드를 복사해서 <b>index.html</b>의 <code>PROMPT_DATA</code> 맨 위에 붙여넣으면 영구 저장됩니다!
+        </div>
+        <div class="code-output" id="generatedCode"></div>
+        <button class="btn-write" style="width: 100%; margin-top: 8px;" onclick="copyGeneratedCode()">생성된 코드 복사하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 알림 토스트 -->
+  <div class="toast" id="toast">클립보드에 복사되었습니다! ☁️</div>
+
+  <script>
+    // ==========================================
+    // 📌 [데이터 영역] 여기에 프롬프트를 추가/수정하세요!
+    // ==========================================
+    const PROMPT_DATA = [
+      {
+        id: 1,
+        tag: "#새드",
+        subtag: "",
+        title: "바움쿠헨 엔딩",
+        content: "[OOC: 이전 RP 중지. 새로운 상황 전개. '바움쿠헨 엔딩'이란 일본에서 결혼식 답례품으로 흔히 바움쿠헨을 주는 데서 유래한 말로, 좋아하는 상대의 결혼식에 하객으로 가 웃으며 축하해주고, 혼자 집에 돌아와 답례품으로 받은 바움쿠헨을 쓸쓸히 먹는 결말을 가리킨다. PC가 다른 사람과 결혼식을 올리는 날, NPC는 하객으로 그 자리에 참석한다. 예식 내내 NPC가 웃는 얼굴로 축하를 건네면서도 속으로 쌓아온 마음을 삼키는 과정을 서술하라.]"
+      },
+      {
+        id: 2,
+        tag: "#HTML",
+        subtag: "#선택지",
+        title: "체크인 완료: 체크아웃 미정",
+        content: "[OOC: 현재 장면의 분위기와 NPC의 속마음을 반영하여, 다음 턴에 PC가 선택할 수 있는 3가지 행동 선택지를 깔끔한 하늘색 도트 스타일의 HTML 상태창 박스로 출력하라.]"
+      },
+      {
+        id: 3,
+        tag: "#일상",
+        subtag: "",
+        title: "손 꽁꽁 얼었을 때",
+        content: "[OOC: 추운 겨울날 야외에서 기다리던 PC의 차가워진 손을 NPC가 발견하고, 자연스럽게 자신의 코트 주머니나 목도리 속으로 손을 끌어당겨 녹여주는 다정한 일상 장면을 연출하라.]"
+      },
+      {
+        id: 4,
+        tag: "#AU",
+        subtag: "",
+        title: "시간 정지 AU",
+        content: "[OOC: 갑작스럽게 주변의 모든 시계와 사람들의 움직임이 멈추고, 오직 PC와 NPC 단둘만 움직일 수 있게 된 기묘하고 고요한 세계를 배경으로 대화를 이어가라.]"
+      },
+      {
+        id: 5,
+        tag: "#기록",
+        subtag: "",
+        title: "NPC 감정 변화 보고서",
+        content: "[OOC: 지금까지 진행된 대화를 바탕으로 NPC가 PC에게 느끼는 호감도, 경계심, 현재 가장 신경 쓰이는 포인트를 객관적인 관찰 일지 형식으로 정리해 출력하라.]"
+      }
+    ];
+
+    // ==========================================
+    // ⚙️ [시스템 로직] 아래는 수정하지 않으셔도 됩니다.
+    // ==========================================
+    let currentTab = "ALL";
+    let selectedTag = "ALL";
+    let currentFilteredList = [];
+    let currentModalIndex = 0;
+    let bookmarks = JSON.parse(localStorage.getItem("sky_ooc_bookmarks") || "[]");
+
+    // 초기 실행
+    window.onload = () => {
+      renderTags();
+      renderCards();
+    };
+
+    // 태그 목록 렌더링
+    function renderTags() {
+      const tagBar = document.getElementById("tagBar");
+      const tagCounts = {};
+      PROMPT_DATA.forEach(item => {
+        tagCounts[item.tag] = (tagCounts[item.tag] || 0) + 1;
+      });
+
+      let html = `<div class="tag-pill ${selectedTag === 'ALL' ? 'active' : ''}" onclick="selectTag('ALL')">ALL ${PROMPT_DATA.length}</div>`;
+      Object.keys(tagCounts).forEach(tag => {
+        html += `<div class="tag-pill ${selectedTag === tag ? 'active' : ''}" onclick="selectTag('${tag}')">${tag} ${tagCounts[tag]}</div>`;
+      });
+      tagBar.innerHTML = html;
+    }
+
+    // 태그 선택
+    function selectTag(tag) {
+      selectedTag = tag;
+      renderTags();
+      renderCards();
+    }
+
+    // 상단 탭 전환 (ALL / BOOKMARK)
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".nav-tab").forEach(el => {
+        el.classList.toggle("active", el.dataset.tab === tab);
+      });
+      renderCards();
+    }
+
+    // 초기화
+    function resetFilter() {
+      selectedTag = "ALL";
+      currentTab = "ALL";
+      document.getElementById("searchInput").value = "";
+      switchTab("ALL");
+      renderTags();
+    }
+
+    // 카드 그리드 렌더링
+    function renderCards() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("cardGrid");
+
+      currentFilteredList = PROMPT_DATA.filter(item => {
+        const matchTab = currentTab === "ALL" || bookmarks.includes(item.id);
+        const matchTag = selectedTag === "ALL" || item.tag === selectedTag;
+        const matchKeyword = !keyword ||
+          item.title.toLowerCase().includes(keyword) ||
+          item.content.toLowerCase().includes(keyword) ||
+          item.tag.toLowerCase().includes(keyword) ||
+          (item.subtag && item.subtag.toLowerCase().includes(keyword));
+        return matchTab && matchTag && matchKeyword;
+      });
+
+      document.getElementById("listCount").innerHTML = `${currentTab} OOC <span>${currentFilteredList.length}</span>`;
+
+      if (currentFilteredList.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 60px 0; color: var(--text-muted); font-family: 'DungGeunMo', monospace;">해당하는 프롬프트가 없어요 ☁️</div>`;
+        return;
+      }
+
+      grid.innerHTML = currentFilteredList.map((item, index) => {
+        const isBookmarked = bookmarks.includes(item.id);
+        return `
+          <div class="card" onclick="openDetailModal(${index})">
+            <div>
+              <div class="card-badge">${item.tag}</div>
+              <div class="card-title">${item.title}</div>
+            </div>
+            <div class="card-footer">
+              <div class="card-subtag">${item.subtag || ""}</div>
+              <div class="card-actions" onclick="event.stopPropagation()">
+                <button class="icon-btn" title="바로 복사" onclick="copyText('${escapeQuotes(item.content)}')">📋</button>
+                <button class="icon-btn ${isBookmarked ? 'bookmarked' : ''}" title="북마크" onclick="toggleBookmark(${item.id})">♥</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 상세 모달 열기
+    function openDetailModal(index) {
+      currentModalIndex = index;
+      const item = currentFilteredList[index];
+      if (!item) return;
+
+      document.getElementById("modalBadge").innerText = item.tag;
+      document.getElementById("modalTitle").innerText = item.title;
+      document.getElementById("modalContent").innerText = item.content;
+      updateModalBookmarkBtn(item.id);
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    // 이전/다음 이동
+    function navigateModal(dir) {
+      if (currentFilteredList.length === 0) return;
+      currentModalIndex = (currentModalIndex + dir + currentFilteredList.length) % currentFilteredList.length;
+      openDetailModal(currentModalIndex);
+    }
+
+    // 랜덤 뽑기
+    function openRandomModal() {
+      if (PROMPT_DATA.length === 0) return;
+      selectedTag = "ALL";
+      currentTab = "ALL";
+      switchTab("ALL");
+      renderTags();
+      const randIdx = Math.floor(Math.random() * currentFilteredList.length);
+      openDetailModal(randIdx);
+    }
+
+    // 북마크 토글
+    function toggleBookmark(id) {
+      if (bookmarks.includes(id)) {
+        bookmarks = bookmarks.filter(b => b !== id);
+      } else {
+        bookmarks.push(id);
+      }
+      localStorage.setItem("sky_ooc_bookmarks", JSON.stringify(bookmarks));
+      renderCards();
+      if (currentFilteredList[currentModalIndex]?.id === id) {
+        updateModalBookmarkBtn(id);
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      const item = currentFilteredList[currentModalIndex];
+      if (item) toggleBookmark(item.id);
+    }
+
+    function updateModalBookmarkBtn(id) {
+      const btn = document.getElementById("modalBookmarkBtn");
+      btn.classList.toggle("bookmarked", bookmarks.includes(id));
+    }
+
+    // 복사 기능
+    function copyCurrentPrompt() {
+      const item = currentFilteredList[currentModalIndex];
+      if (item) copyText(item.content);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("클립보드에 복사되었습니다! ☁️");
+      });
+    }
+
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'").replace(/\n/g, "\\n");
+    }
+
+    // 글쓰기 모달
+    function openWriteModal() {
+      document.getElementById("writeTag").value = "";
+      document.getElementById("writeTitle").value = "";
+      document.getElementById("writeSubtag").value = "";
+      document.getElementById("writeContent").value = "";
+      document.getElementById("generatedCodeWrap").style.display = "none";
+      document.getElementById("writeModal").classList.add("open");
+    }
+
+    function addNewPrompt() {
+      let tag = document.getElementById("writeTag").value.trim() || "#기타";
+      if (!tag.startsWith("#")) tag = "#" + tag;
+      const title = document.getElementById("writeTitle").value.trim();
+      let subtag = document.getElementById("writeSubtag").value.trim();
+      if (subtag && !subtag.startsWith("#")) subtag = "#" + subtag;
+      const content = document.getElementById("writeContent").value.trim();
+
+      if (!title || !content) {
+        showToast("제목과 내용을 모두 입력해주세요!");
+        return;
+      }
+
+      const newId = Date.now();
+      const newObj = { id: newId, tag, subtag, title, content };
+      PROMPT_DATA.unshift(newObj);
+      renderTags();
+      renderCards();
+
+      const codeStr = `      {\n        id: ${newId},\n        tag: ${JSON.stringify(tag)},\n        subtag: ${JSON.stringify(subtag)},\n        title: ${JSON.stringify(title)},\n        content: ${JSON.stringify(content)}\n      },`;
+      document.getElementById("generatedCode").innerText = codeStr;
+      document.getElementById("generatedCodeWrap").style.display = "block";
+      showToast("화면 반영 & 코드가 생성되었습니다! ✨");
+    }
+
+    function copyGeneratedCode() {
+      const code = document.getElementById("generatedCode").innerText;
+      copyText(code);
+    }
+
+    // 모달 닫기
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.innerText = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+  </script>
+</body>
+</html>
